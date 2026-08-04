@@ -1,0 +1,10 @@
+# 构建输出目录（mkdocs 生成的临时文件，不需要上传）
+site/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 编辑器/系统文件
+.vscode/
+.DS_Store

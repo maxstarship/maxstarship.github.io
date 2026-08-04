@@ -1,0 +1,203 @@
+/* ================= 导航栏改造 ================= */
+
+/* 1. 导航栏背景改成白色（白天模式）
+   var(--md-default-bg-color) 是"跟随主题的背景色"：
+   白天模式 = 纯白，黑夜模式 = 自动变深色（保护眼睛） */
+.md-header {
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  box-shadow: none; /* 去掉原本的阴影 */
+}
+
+/* 滚动页面时原本会出现的阴影也去掉（换成下面的渐变） */
+.md-header--shadow {
+  box-shadow: none;
+}
+
+/* 搜索框放大镜图标颜色跟着文字颜色走 */
+.md-header .md-search__icon {
+  color: var(--md-default-fg-color);
+}
+
+/* 搜索框里的灰色提示文字 */
+.md-search__input::placeholder {
+  color: var(--md-default-fg-color--light);
+}
+
+/* 2. 导航栏和页面之间加一层渐变阴影
+   做法：在导航栏底部用"伪元素"画一条从上到下
+   从深到透明渐变的半透明条，看起来就像导航栏
+   在页面上投下了一道柔和的影子 */
+.md-header::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 0.5rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.18),
+    rgba(0, 0, 0, 0)
+  );
+  pointer-events: none; /* 影子不挡鼠标点击 */
+}
+
+/* 3. 顶部标签栏（网站栏目）改成白色
+   标签文字颜色会自动跟随容器，所以只需改容器颜色 */
+.md-tabs {
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+
+/* 4. 搜索框底色改浅
+   主题原本给搜索框涂 26% 黑（白天看起来灰蒙蒙的），
+   改成 8% 黑：几乎纯白，只有一丝淡淡的灰 */
+.md-header .md-search__form,
+.md-header .md-search__form:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* 黑夜模式下反向操作：改成 8% 白，微微提亮 */
+[data-md-color-scheme="slate"] .md-header .md-search__form,
+[data-md-color-scheme="slate"] .md-header .md-search__form:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* 5. 时间线里的彩色小标签（全职/实习/学习）
+   在 exp.yaml 的 title 里用 <span class="box box-green">全职</span> 引用 */
+.box {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 4px;
+  color: #fff;
+   font-size: 0.85rem;
+  font-weight: 700; /* 彩色标签（实习/学习）加粗 */
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* 绿色：工作/实习 */
+.box-green {
+  background-color: #43a047;
+}
+
+/* 蓝色：学习 */
+.box-blue {
+  background-color: #1e88e5;
+}
+
+/* ================= 时间线样式 ================= */
+
+/* 6. 时间线整体布局：左侧留出时间栏 */
+.nt-timeline.vertical.left {
+  position: relative;
+  margin: 1.5rem 0;
+  padding-left: 210px; /* 左侧 210px 放时间 */
+}
+
+/* 扩展自带的首尾空 div，隐藏（线的端点自己画） */
+.nt-timeline-before,
+.nt-timeline-after {
+  display: none;
+}
+
+/* 左侧的竖线 */
+.nt-timeline.vertical.left::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 188px; /* 线画在距左侧 188px 处 */
+  width: 2px;
+  border-radius: 1px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+[data-md-color-scheme="slate"] .nt-timeline.vertical.left::before {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* 每条经历 */
+.nt-timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.nt-timeline-title {
+  margin: 0 0 2px;
+  font-weight: 700;
+  font-size: 0.9rem; /* 标题（含彩色标签）字体加大 */
+  font-family: "SimSun", "宋体", "STSong", serif; /* 标题、标签用宋体 */
+}
+
+.nt-timeline-content {
+  margin: 0;
+  font-size: 0.84rem; /* 描述文字字体减小 */
+  font-family: "KaiTi", "楷体", "STKaiti", "华文楷体", serif; /* 楷体 */
+  color: var(--md-default-fg-color--light);
+}
+
+/* 时间：显示在竖线左侧 */
+.nt-timeline-sub-title {
+  position: absolute;
+  top: 6px;
+  left: -210px;
+  width: 160px; /* 时间文字到 160px 为止，圆环从 171px 开始，互不遮挡 */
+  text-align: right;
+  font-size: 0.75 rem;
+  line-height: 1.5;
+  font-family: "SimSun", "宋体", "STSong", serif; /* 时间用宋体 */
+  color: var(--md-default-fg-color--light);
+}
+
+/* 线上的小图案：圆底 + 图标 */
+.nt-timeline-dot {
+  position: absolute;
+  top: 0;
+  left: -39px; /* 圆心对准竖线 */
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--md-default-bg-color);
+  border: 2px solid #1e88e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e88e5;
+}
+
+.nt-timeline-dot .icon {
+  display: flex;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.nt-timeline-dot svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+/* 小屏幕：时间放回内容上方，隐藏圆点 */
+@media screen and (max-width: 60em) {
+  .nt-timeline.vertical.left {
+    padding-left: 0;
+  }
+
+  .nt-timeline.vertical.left::before {
+    display: none;
+  }
+
+  .nt-timeline-dot {
+    display: none;
+  }
+
+  .nt-timeline-sub-title {
+    position: static;
+    display: block;
+    width: auto;
+    text-align: left;
+    margin-bottom: 2px;
+  }
+}

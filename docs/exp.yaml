@@ -1,0 +1,20 @@
+# 工作与学习经历数据文件
+# 每条记录：title（标题）、sub_title（时间）、content（描述）、icon（小图标）
+# 标题里的彩色小标签写法：<span class="box box-green">全职</span>
+#   绿色 box-green（工作/实习），蓝色 box-blue（学习）
+# 小图标直接用表情符号，比如 🎓（毕业）📖（读书）💼（工作）🚀（航天）
+# 想加一条：复制一个" - title"开头的小节，改内容即可
+# 不需要的条目：整段删掉
+
+
+
+
+- title: "<span class=\"box box-green\">实习</span> 中国移动广东公司湛江分公司"
+  sub_title: "2026 年 7 月 至 <br> 2026 年 8 月"
+  content: "参与中国移动广东公司湛江分公司系统集成（DICT）中心暑期实习，主要负责信息化系统开发、AI系统集成与工业应用工作。"
+  icon: "💼"
+
+- title: "<span class=\"box box-blue\">学习</span> 浙江大学"
+  sub_title: "2025 年 9 月 至今"
+  content: "浙江大学伊利诺伊大学厄巴纳香槟分校联合学院，ECE（电子与计算机工程）专业<br>大一学年GPA：3.914/4.0    综合排名 2/69<br>熟悉 C/C++，能简单使用 Python"
+  icon: "🎓"

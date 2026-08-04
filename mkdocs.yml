@@ -1,0 +1,40 @@
+site_name: maxstarship的小宇宙
+site_description: 我的个人网站
+
+theme:
+  name: material
+  language: zh
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: 切换到浅色模式
+  features:
+    - navigation.top
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - toc.integrate
+
+markdown_extensions:
+  - neoteroi.timeline
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - 主页:
+      - 介绍: intro.md
+      - 关于我: about/index.md
+  - 课程笔记: course/index.md
+  - 科研经历: research/index.md
+  - 论文阅读: papers/index.md
+  - 友链: friends/index.md
